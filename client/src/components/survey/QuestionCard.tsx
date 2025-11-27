@@ -46,7 +46,7 @@ export function QuestionCard({ question, value, onChange, onNext }: QuestionCard
 
         <div className="space-y-6">
           {question.type === "text" && (
-            <div className="group">
+            <div className="space-y-4">
               <input
                 type="text"
                 value={value || ""}
@@ -57,11 +57,18 @@ export function QuestionCard({ question, value, onChange, onNext }: QuestionCard
                 autoFocus
                 data-testid={`input-${question.id}`}
               />
-              <div className="mt-2 opacity-0 group-focus-within:opacity-100 transition-opacity flex justify-end">
-                <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">
-                  Press Enter ↵
-                </span>
-              </div>
+              {value && (
+                <motion.button
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  onClick={onNext}
+                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2 rounded-full text-sm font-medium shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all active:scale-95"
+                  data-testid="button-submit-text"
+                >
+                  Next
+                  <ChevronRight className="w-4 h-4" />
+                </motion.button>
+              )}
             </div>
           )}
 
@@ -133,18 +140,20 @@ export function QuestionCard({ question, value, onChange, onNext }: QuestionCard
           )}
         </div>
 
-        <div className="mt-12 flex justify-end">
-          {value && (
-            <button
-              onClick={onNext}
-              className="flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full text-lg font-medium shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all active:scale-95 group"
-              data-testid="button-next"
-            >
-              OK
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
-        </div>
+        {question.type !== "text" && (
+          <div className="mt-12 flex justify-end">
+            {value && (
+              <button
+                onClick={onNext}
+                className="flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full text-lg font-medium shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all active:scale-95 group"
+                data-testid="button-next"
+              >
+                OK
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            )}
+          </div>
+        )}
       </motion.div>
     </div>
   );
