@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Plus, Trash2, Menu, Users } from "lucide-react";
+import { Plus, Trash2, Menu, Users, LogOut } from "lucide-react";
+import { useLocation } from "wouter";
+import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -22,6 +24,14 @@ export default function Dashboard() {
   
   const [newMenuItem, setNewMenuItem] = useState({ name: "", description: "" });
   const [newStaffName, setNewStaffName] = useState("");
+  
+  const { logout, username } = useAuth();
+  const [, navigate] = useLocation();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   const addMenuItem = () => {
     if (newMenuItem.name.trim()) {
@@ -52,9 +62,20 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="bg-primary/5 border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-8">
-          <h1 className="text-4xl font-heading font-bold text-foreground">Restaurant Dashboard</h1>
-          <p className="text-muted-foreground mt-2">Manage your menu and waitstaff</p>
+        <div className="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-4xl font-heading font-bold text-foreground">Restaurant Dashboard</h1>
+            <p className="text-muted-foreground mt-2">Welcome, {username}! Manage your menu and waitstaff</p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={handleLogout}
+            className="flex items-center gap-2"
+            data-testid="button-logout"
+          >
+            <LogOut className="w-4 h-4" />
+            Logout
+          </Button>
         </div>
       </div>
 

@@ -1,0 +1,118 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useLocation } from "wouter";
+import { useAuth } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { AlertCircle } from "lucide-react";
+import bgImage from '@assets/generated_images/soft_abstract_flowing_shapes_in_indigo_and_peach.png';
+
+export default function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const [, navigate] = useLocation();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    // Simulate API call delay
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    if (login(username, password)) {
+      navigate("/dashboard");
+    } else {
+      setError("Please enter both username and password");
+      setPassword("");
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-background relative flex items-center justify-center overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={bgImage} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+      </div>
+
+      {/* Login Form */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 w-full max-w-md mx-auto px-6"
+      >
+        <div className="bg-card border border-border rounded-2xl shadow-xl p-8">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-heading font-bold text-foreground mb-2">
+              Restaurant Admin
+            </h1>
+            <p className="text-muted-foreground">Login to manage your menu and staff</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Username</label>
+              <Input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                disabled={loading}
+                data-testid="input-login-username"
+                autoFocus
+              />
+            </div>
+
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Password</label>
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                disabled={loading}
+                data-testid="input-login-password"
+                onKeyDown={(e) => e.key === "Enter" && handleSubmit(e as any)}
+              />
+            </div>
+
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-destructive/10 border border-destructive/30 rounded-lg p-4 flex items-start gap-3"
+                data-testid="error-message"
+              >
+                <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-destructive">{error}</p>
+              </motion.div>
+            )}
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full text-base py-6 rounded-lg"
+              data-testid="button-login"
+            >
+              {loading ? "Signing in..." : "Sign In"}
+            </Button>
+          </form>
+
+          <p className="text-xs text-muted-foreground text-center mt-6">
+            Demo: Enter any username and password to login
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
