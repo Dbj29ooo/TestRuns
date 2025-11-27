@@ -46,7 +46,7 @@ export function QuestionCard({ question, value, onChange, onNext }: QuestionCard
 
         <div className="space-y-6">
           {question.type === "text" && (
-            <div className="relative group">
+            <div className="group">
               <input
                 type="text"
                 value={value || ""}
@@ -57,8 +57,8 @@ export function QuestionCard({ question, value, onChange, onNext }: QuestionCard
                 autoFocus
                 data-testid={`input-${question.id}`}
               />
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-0 group-focus-within:opacity-100 transition-opacity">
-                <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium mr-2">
+              <div className="mt-2 opacity-0 group-focus-within:opacity-100 transition-opacity flex justify-end">
+                <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">
                   Press Enter ↵
                 </span>
               </div>
