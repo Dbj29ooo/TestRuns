@@ -42,8 +42,8 @@ const QUESTIONS: Question[] = [
     type: "rating",
   },
   {
-    id: "food",
-    text: "How was your food?",
+    id: "coffee",
+    text: "How was your coffee?",
     type: "choice",
     options: [
       { id: "excellent", label: "Excellent - exceeded expectations" },
