@@ -108,9 +108,10 @@ export default function Login() {
             </Button>
           </form>
 
-          <p className="text-xs text-muted-foreground text-center mt-6">
-            Demo: Enter any username and password to login
-          </p>
+          <div className="bg-muted/50 rounded-lg p-4 mt-6 text-xs text-muted-foreground text-center space-y-1 border border-border">
+            <p className="font-medium">Default Admin Credentials:</p>
+            <p><span className="font-mono bg-background px-2 py-1 rounded">admin</span> / <span className="font-mono bg-background px-2 py-1 rounded">restaurant123</span></p>
+          </div>
         </div>
       </motion.div>
     </div>

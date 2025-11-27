@@ -23,8 +23,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = (inputUsername: string, inputPassword: string) => {
-    // Mock authentication - accept any non-empty username/password
-    if (inputUsername.trim() && inputPassword.trim()) {
+    // Default admin credentials
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_PASSWORD = "restaurant123";
+
+    // Validate against default admin credentials
+    if (inputUsername === ADMIN_USERNAME && inputPassword === ADMIN_PASSWORD) {
       setUsername(inputUsername);
       setIsAuthenticated(true);
       localStorage.setItem("restaurant_username", inputUsername);
