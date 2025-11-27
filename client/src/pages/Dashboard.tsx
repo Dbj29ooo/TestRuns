@@ -18,8 +18,21 @@ interface StaffMember {
   name: string;
 }
 
+const DEFAULT_MENU: MenuItem[] = [
+  { id: "1", name: "Espresso", description: "Single or double shot of rich, bold espresso" },
+  { id: "2", name: "Americano", description: "Espresso shots with hot water for a smooth, balanced cup" },
+  { id: "3", name: "Cappuccino", description: "Espresso with steamed milk and foam, perfectly balanced" },
+  { id: "4", name: "Latte", description: "Smooth espresso with creamy steamed milk" },
+  { id: "5", name: "Macchiato", description: "Espresso 'marked' with a small amount of milk foam" },
+  { id: "6", name: "Cortado", description: "Equal parts espresso and steamed milk" },
+  { id: "7", name: "Flat White", description: "Espresso with velvety microfoam milk" },
+  { id: "8", name: "Mocha", description: "Espresso with steamed milk and rich chocolate" },
+  { id: "9", name: "Caramel Macchiato", description: "Espresso, steamed milk, vanilla, and caramel drizzle" },
+  { id: "10", name: "Cold Brew", description: "Smooth, cold-steeped coffee concentrate with ice" },
+];
+
 export default function Dashboard() {
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(DEFAULT_MENU);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [activeTab, setActiveTab] = useState<"menu" | "staff" | "results">("menu");
   
