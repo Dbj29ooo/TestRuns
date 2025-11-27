@@ -66,20 +66,47 @@ export default function Survey() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [completed, setCompleted] = useState(false);
+  const [dynamicQuestions, setDynamicQuestions] = useState(QUESTIONS);
 
-  const currentQuestion = QUESTIONS[currentIndex];
-  const progress = ((currentIndex + 1) / QUESTIONS.length) * 100;
+  // Add email question if experience < 7
+  const updateDynamicQuestions = (newAnswers: Record<string, any>) => {
+    const experience = newAnswers.experience;
+    const baseQuestions = QUESTIONS;
+    
+    if (experience && experience < 7) {
+      const emailQuestionExists = baseQuestions.some(q => q.id === "email");
+      if (!emailQuestionExists) {
+        const updatedQuestions = [...baseQuestions];
+        updatedQuestions.splice(5, 0, {
+          id: "email",
+          text: "We'd like to make this right. What's the best email to reach you?",
+          type: "text",
+          description: "So we can follow up with you personally.",
+        });
+        setDynamicQuestions(updatedQuestions);
+      }
+    } else {
+      // Remove email question if exists
+      const filtered = baseQuestions.filter(q => q.id !== "email");
+      setDynamicQuestions(filtered);
+    }
+  };
+
+  const currentQuestion = dynamicQuestions[currentIndex];
+  const progress = ((currentIndex + 1) / dynamicQuestions.length) * 100;
 
   const handleStart = () => {
     setStarted(true);
   };
 
   const handleAnswer = (value: any) => {
-    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
+    const newAnswers = { ...answers, [currentQuestion.id]: value };
+    setAnswers(newAnswers);
+    updateDynamicQuestions(newAnswers);
   };
 
   const handleNext = () => {
-    if (currentIndex < QUESTIONS.length - 1) {
+    if (currentIndex < dynamicQuestions.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
       handleComplete();
@@ -201,7 +228,7 @@ export default function Survey() {
       <div className="w-full px-6 py-8 md:px-12 md:py-12 max-w-5xl mx-auto flex-1 flex flex-col">
         <div className="mb-12">
           <div className="flex justify-between text-sm font-medium text-muted-foreground mb-2">
-            <span>Question {currentIndex + 1} of {QUESTIONS.length}</span>
+            <span>Question {currentIndex + 1} of {dynamicQuestions.length}</span>
             <span>{Math.round(progress)}% completed</span>
           </div>
           <ProgressBar progress={progress} />

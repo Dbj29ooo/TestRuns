@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSurveyResults, SurveyResponse } from "@/lib/surveyResults";
-import { Trash2, Download, Inbox, Calendar, AlertCircle, CheckCircle2, Clock, X } from "lucide-react";
+import { Trash2, Download, Inbox, Calendar, AlertCircle, CheckCircle2, Clock, X, Gift, Tag, RefreshCw, Heart, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -229,34 +229,62 @@ export default function Results() {
                     ))}
                   </div>
 
-                  <div className="border-t border-border pt-6 space-y-3">
-                    <p className="text-sm font-medium text-foreground mb-4">Mark as:</p>
+                  {selectedResponse.answers.email && (
+                    <div className="border-t border-border pt-6 pb-6">
+                      <p className="text-sm font-medium text-foreground mb-2 flex items-center gap-2">
+                        <Mail className="w-4 h-4" />
+                        Customer Email
+                      </p>
+                      <p className="text-base text-primary font-medium break-all">{selectedResponse.answers.email}</p>
+                    </div>
+                  )}
+
+                  <div className={`border-t border-border pt-6 space-y-3 ${selectedResponse.answers.email ? "" : "pb-6"}`}>
+                    <p className="text-sm font-medium text-foreground mb-4">How to Resolve:</p>
                     <Button
                       className="w-full justify-start"
-                      variant={getStatus(selectedResponse.id) === "acknowledged" ? "default" : "outline"}
-                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "acknowledged" }))}
-                      data-testid={`action-acknowledged-${selectedResponse.id}`}
+                      variant={getStatus(selectedResponse.id) === "send_replacement" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "send_replacement" }))}
+                      data-testid={`action-replacement-${selectedResponse.id}`}
                     >
-                      <CheckCircle2 className="w-4 h-4 mr-2" />
-                      Acknowledged - We've seen this
+                      <RefreshCw className="w-4 h-4 mr-2" />
+                      Send Replacement Coffee
                     </Button>
                     <Button
                       className="w-full justify-start"
-                      variant={getStatus(selectedResponse.id) === "working" ? "default" : "outline"}
-                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "working" }))}
-                      data-testid={`action-working-${selectedResponse.id}`}
+                      variant={getStatus(selectedResponse.id) === "offer_discount" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "offer_discount" }))}
+                      data-testid={`action-discount-${selectedResponse.id}`}
                     >
-                      <Clock className="w-4 h-4 mr-2" />
-                      Working on It - In progress
+                      <Tag className="w-4 h-4 mr-2" />
+                      Offer 20% Discount
                     </Button>
                     <Button
                       className="w-full justify-start"
-                      variant={getStatus(selectedResponse.id) === "resolved" ? "default" : "outline"}
-                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "resolved" }))}
-                      data-testid={`action-resolved-${selectedResponse.id}`}
+                      variant={getStatus(selectedResponse.id) === "offer_free" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "offer_free" }))}
+                      data-testid={`action-free-${selectedResponse.id}`}
+                    >
+                      <Gift className="w-4 h-4 mr-2" />
+                      Offer Free Coffee Next Visit
+                    </Button>
+                    <Button
+                      className="w-full justify-start"
+                      variant={getStatus(selectedResponse.id) === "personal_apology" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "personal_apology" }))}
+                      data-testid={`action-apology-${selectedResponse.id}`}
+                    >
+                      <Heart className="w-4 h-4 mr-2" />
+                      Send Personal Apology
+                    </Button>
+                    <Button
+                      className="w-full justify-start"
+                      variant={getStatus(selectedResponse.id) === "full_refund" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "full_refund" }))}
+                      data-testid={`action-refund-${selectedResponse.id}`}
                     >
                       <CheckCircle2 className="w-4 h-4 mr-2" />
-                      Resolved - Problem fixed
+                      Issue Full Refund
                     </Button>
                   </div>
 
