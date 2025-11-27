@@ -274,18 +274,32 @@ export default function Analysis() {
             <p className="font-semibold text-foreground mb-2">Premium Coffee Beans</p>
             <p className="text-sm text-muted-foreground mb-3">High-quality, freshly roasted beans are essential for consistent coffee quality.</p>
             <div className="bg-background rounded p-3 space-y-2 text-sm">
-              <p className="font-medium text-foreground">What to Look For:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Single-origin beans from reputable roasters (roasted within 2-4 weeks)</li>
-                <li>• Specialty-grade coffee (SCA score 80+)</li>
-                <li>• Different roast levels for menu variety (light, medium, dark)</li>
-                <li>• Beans from regions like Ethiopia, Colombia, or Kenya for rich flavor</li>
-              </ul>
-              <p className="font-medium text-foreground mt-3">Recommended Suppliers:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Counter Culture Coffee, Blue Bottle, Intelligentsia, Illy, Lavazza</li>
-                <li>• Local specialty roasters for unique blends and freshness</li>
-              </ul>
+              <p className="font-medium text-foreground">Where to Buy:</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>🏆 <strong>Counter Culture Coffee (Best for Training)</strong> - Wholesale Program</p>
+                <a href="https://counterculturecoffee.com/wholesale" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://counterculturecoffee.com/wholesale
+                </a>
+                <p className="text-xs">Direct Trade, training centers, free education programs</p>
+
+                <p className="mt-3">📦 <strong>Black Ink Coffee (Best for Volume)</strong></p>
+                <a href="https://blackinkcoffee.com/pages/wholesale-coffee" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://blackinkcoffee.com/pages/wholesale-coffee
+                </a>
+                <p className="text-xs">Free nationwide shipping, specialty-grade beans, $80+ rating</p>
+
+                <p className="mt-3">🚀 <strong>Driven Coffee (Best for Consulting)</strong></p>
+                <a href="https://www.drivencoffee.com/pages/wholesale" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.drivencoffee.com/pages/wholesale
+                </a>
+                <p className="text-xs">Includes café consulting + barista training + dedicated account managers</p>
+
+                <p className="mt-3">♻️ <strong>Specialty Java Inc. (Organic)</strong></p>
+                <a href="https://www.specialtyjava.com/wholesale.htm" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.specialtyjava.com/wholesale.htm
+                </a>
+                <p className="text-xs">USDA Organic & Fair Trade Certified, free private label service</p>
+              </div>
             </div>
           </div>
 
@@ -294,80 +308,146 @@ export default function Analysis() {
             <p className="font-semibold text-foreground mb-2">Water Filtration System</p>
             <p className="text-sm text-muted-foreground mb-3">Water is 98% of coffee - poor water quality directly impacts taste.</p>
             <div className="bg-background rounded p-3 space-y-2 text-sm">
-              <p className="font-medium text-foreground">Essential Components:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Commercial-grade water filtration system (removes chlorine, minerals, odors)</li>
-                <li>• Replace filters every 3-6 months (monthly if high-volume)</li>
-                <li>• Use filtered water for both brewing and steaming</li>
-                <li>• Ideal water pH: 6.5-7.5 for optimal extraction</li>
-              </ul>
-              <p className="font-medium text-foreground mt-3">Product Recommendations:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• 3M Aqua-Pure commercial filters</li>
-                <li>• Everpure or Pentair filtration systems</li>
-                <li>• CafeJoyeux water testing kit to monitor quality</li>
-              </ul>
+              <p className="font-medium text-foreground">Where to Buy (Everpure Brand - Industry Standard):</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>🏆 <strong>Official Pentair Everpure Site</strong></p>
+                <a href="https://www.pentair.com/en-us/commercial-filtration/everpure.html" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.pentair.com/en-us/commercial-filtration/everpure.html
+                </a>
+                <p className="text-xs">View systems, tech specs, contact for consultation</p>
+
+                <p className="mt-3">💰 <strong>Voltage Restaurant Supply (Free Shipping)</strong></p>
+                <a href="https://www.voltagerestaurantsupply.com/collections/everpure" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.voltagerestaurantsupply.com/collections/everpure
+                </a>
+                <p className="text-xs">Best prices, free shipping on orders</p>
+
+                <p className="mt-3">🚀 <strong>WebstaurantStore (Full Selection)</strong></p>
+                <a href="https://www.webstaurantstore.com/14023/water-filtration-systems-and-cartridges-for-coffee-espresso-and-tea-brewers.html?vendor=Everpure" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → WebstaurantStore (Everpure Coffee Filters)
+                </a>
+                <p className="text-xs">All models, replacement cartridges, bulk options</p>
+
+                <p className="mt-3">☕ <strong>Seattle Coffee Gear (Coffee-Focused)</strong></p>
+                <a href="https://www.seattlecoffeegear.com/collections/everpure" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.seattlecoffeegear.com/collections/everpure
+                </a>
+                <p className="text-xs">Expert advice, coffee equipment specialists</p>
+
+                <p className="mt-3">📦 <strong>Amazon</strong> - Model QL3-BH2 (Small Shops)</p>
+                <a href="https://www.amazon.com/Everpure-EV9272-00-QL3-BH2-Coffee-Filter/dp/B005INBG1Q" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Amazon: Everpure QL3-BH2
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Quality Milk */}
           <div className="border-b border-border pb-4">
-            <p className="font-semibold text-foreground mb-2">Quality Milk & Dairy</p>
+            <p className="font-semibold text-foreground mb-2">Quality Milk & Dairy (Wholesale)</p>
             <p className="text-sm text-muted-foreground mb-3">Fresh, properly stored milk creates smooth microfoam and better texture.</p>
             <div className="bg-background rounded p-3 space-y-2 text-sm">
-              <p className="font-medium text-foreground">Quality Standards:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Use whole milk for best microfoam and mouthfeel</li>
-                <li>• Source fresh milk daily or every 2 days (check expiration dates)</li>
-                <li>• Maintain proper milk temperature (kept cold at 35-40°F)</li>
-                <li>• Offer alternatives: oat milk (creamy), almond milk (light), soy milk (protein)</li>
-              </ul>
-              <p className="font-medium text-foreground mt-3">Recommended Sources:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Local dairy suppliers for freshness and quality</li>
-                <li>• Barista-specific milk brands (designed for steaming)</li>
-                <li>• Non-dairy alternatives from Oatly, Elmhurst, Ripple</li>
-              </ul>
+              <p className="font-medium text-foreground">Oat Milk - Wholesale Options:</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>🥛 <strong>Oatly Barista Edition (Most Popular)</strong></p>
+                <a href="https://www.baristaunderground.com/products/oatly-barista" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Barista Underground: $25-30/case (40% off retail)
+                </a>
+                <p className="text-xs">No minimums, fast shipping - 12×32oz case</p>
+
+                <p className="mt-2">🌾 <strong>Elmhurst Barista Oat Milk (Cleanest)</strong></p>
+                <a href="https://wholesale.elmhurst1925.com/products/barista-oats" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Elmhurst Wholesale Direct: 6×32oz case
+                </a>
+                <p className="text-xs">Only 5 ingredients, no added oils, better foaming</p>
+
+                <p className="mt-2">📦 <strong>WebstaurantStore (All Brands)</strong></p>
+                <a href="https://www.webstaurantstore.com/62897/non-dairy-milk.html?filter=type:oat-milk" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.webstaurantstore.com (Bulk Oat Milk)
+                </a>
+                <p className="text-xs">Oatly, Elmhurst, Pacific Foods, Califia Farms options</p>
+
+                <p className="mt-3">🥗 <strong>For Whole Dairy Milk:</strong> Contact local dairy suppliers or use WebstaurantStore</p>
+              </div>
             </div>
           </div>
 
           {/* Espresso Machine Supplies */}
           <div className="border-b border-border pb-4">
-            <p className="font-semibold text-foreground mb-2">Equipment & Consumables</p>
+            <p className="font-semibold text-foreground mb-2">Equipment & Consumables (Wholesale)</p>
             <p className="text-sm text-muted-foreground mb-3">Maintain consistent quality through proper equipment maintenance.</p>
             <div className="bg-background rounded p-3 space-y-2 text-sm">
-              <p className="font-medium text-foreground">Critical Supplies:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Espresso machine descaler (every 200-400 shots)</li>
-                <li>• Replacement portafilter baskets & grouphead seals</li>
-                <li>• Grinder burr replacements (wear affects consistency)</li>
-                <li>• Quality paper filters & metal mesh filters</li>
-                <li>• Backflush balls to clean grouphead regularly</li>
-              </ul>
-              <p className="font-medium text-foreground mt-3">Maintenance Schedule:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Daily: Purge grouphead, backflush, clean steam wand</li>
-                <li>• Weekly: Deep clean portafilter & baskets</li>
-                <li>• Monthly: Professional service & parts inspection</li>
-                <li>• Quarterly: Replace water filters & full descale</li>
-              </ul>
+              <p className="font-medium text-foreground">Descalers & Cleaners:</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>🧹 <strong>Urnex Dezcal (Industry Standard)</strong> - ~$12-15</p>
+                <a href="https://www.amazon.com/Urnex-Dezcal-Espresso-Descaler-Cleaner/dp/B003PSJ7F8" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Amazon: Urnex Dezcal (3-4 uses)
+                </a>
+                <p className="text-xs">NSF certified, biodegradable, works with all machines</p>
+
+                <p className="mt-2">🏪 <strong>Anthony's Espresso (Full Selection)</strong></p>
+                <a href="https://anthonysespresso.com/collections/descaling-cleaning-products" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://anthonysespresso.com (Descaling & Cleaning)
+                </a>
+                <p className="text-xs">Professional-grade supplies, brand-specific options</p>
+              </div>
+
+              <p className="font-medium text-foreground mt-3">Portafilter Baskets & Parts:</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>⭐ <strong>IMS Nanotech Baskets (Best Quality)</strong> - $25-45</p>
+                <a href="https://caffewerks.com/collections/espresso-machine-parts" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → CaffeWerks: IMS Baskets & Components
+                </a>
+
+                <p className="mt-2">🔧 <strong>Stefano's Espresso Care (Complete Parts)</strong></p>
+                <a href="https://espressocare.com/collections/portafilter-related-parts" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://espressocare.com (Portafilter Parts)
+                </a>
+                <p className="text-xs">Comprehensive selection for all espresso machine types</p>
+
+                <p className="mt-2">☕ <strong>Seattle Coffee Gear</strong></p>
+                <a href="https://www.seattlecoffeegear.com/collections/portafilter-baskets" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Seattle Coffee Gear: Portafilter Baskets
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Specialty Ingredients */}
           <div>
-            <p className="font-semibold text-foreground mb-2">Specialty Ingredients</p>
+            <p className="font-semibold text-foreground mb-2">Specialty Ingredients (Wholesale)</p>
             <p className="text-sm text-muted-foreground mb-3">Enhance offerings and create memorable experiences.</p>
             <div className="bg-background rounded p-3 space-y-2 text-sm">
-              <p className="font-medium text-foreground">Recommended Products:</p>
-              <ul className="space-y-1 text-muted-foreground">
-                <li>• Real vanilla extract & syrups (avoid artificial flavors)</li>
-                <li>• Premium chocolate (for mochas) - 70% cacao or higher</li>
-                <li>• Caramel sauce made with real butter & cream</li>
-                <li>• Honey or agave for natural sweetness</li>
-                <li>• Spices: cinnamon (Ceylon, not cassia), nutmeg, cardamom</li>
-                <li>• Seasonal ingredients to differentiate from competitors</li>
-              </ul>
+              <p className="font-medium text-foreground">Chocolate Sauce & Syrups - Wholesale:</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p>🏆 <strong>Barista Underground (No Minimums)</strong></p>
+                <a href="https://www.baristaunderground.com/collections/chocolates-caramels" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.baristaunderground.com (Chocolate & Caramel)
+                </a>
+                <p className="text-xs">Monin, Torani, Ghirardelli, 1883 Routin - wholesale prices, free shipping $125+</p>
+
+                <p className="mt-2">📦 <strong>Barista Underground (Syrups)</strong></p>
+                <a href="https://www.baristaunderground.com/collections/syrups" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.baristaunderground.com/collections/syrups
+                </a>
+                <p className="text-xs">200+ Monin flavors, 60+ Torani options</p>
+
+                <p className="mt-2">🍫 <strong>Ghirardelli Caramel Sauce (Premium)</strong></p>
+                <a href="https://www.baristaunderground.com/products/ghirardelli-caramel-sauce" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → Barista Underground: Ghirardelli ($12-15)
+                </a>
+
+                <p className="mt-2">👑 <strong>King's Cupboard (Clean Label Caramel)</strong></p>
+                <a href="https://www.kingscupboard.com/products/non-gmo-caramel-sauce" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  → https://www.kingscupboard.com (Call for Pricing)
+                </a>
+                <p className="text-xs">Non-GMO, real butter & cream, 10lb (1 gallon) sizes</p>
+
+                <p className="mt-3">💰 <strong>Popular Brands for Comparison:</strong></p>
+                <p className="text-xs">• Monin (200+ gourmet flavors)</p>
+                <p className="text-xs">• Torani Puremade (60+ flavors, sugar-free options)</p>
+                <p className="text-xs">• DaVinci Gourmet (Premium, North American favorite)</p>
+              </div>
             </div>
           </div>
         </div>
