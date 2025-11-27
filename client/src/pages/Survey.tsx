@@ -8,12 +8,26 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, LogIn } from "lucide-react";
 import bgImage from '@assets/generated_images/soft_abstract_flowing_shapes_in_indigo_and_peach.png';
 
+const COFFEE_MENU = [
+  { id: "espresso", label: "Espresso" },
+  { id: "americano", label: "Americano" },
+  { id: "cappuccino", label: "Cappuccino" },
+  { id: "latte", label: "Latte" },
+  { id: "macchiato", label: "Macchiato" },
+  { id: "cortado", label: "Cortado" },
+  { id: "flat_white", label: "Flat White" },
+  { id: "mocha", label: "Mocha" },
+  { id: "caramel_macchiato", label: "Caramel Macchiato" },
+  { id: "cold_brew", label: "Cold Brew" },
+];
+
 const QUESTIONS: Question[] = [
   {
-    id: "dish",
-    text: "What dish did you order today?",
-    type: "text",
-    description: "Let us know what you enjoyed.",
+    id: "coffee",
+    text: "What coffee did you order today?",
+    type: "select",
+    description: "Choose from our menu.",
+    options: COFFEE_MENU,
   },
   {
     id: "server",
