@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
 import { Question, QuestionCard } from "@/components/survey/QuestionCard";
 import { ProgressBar } from "@/components/survey/ProgressBar";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, LogIn } from "lucide-react";
 import bgImage from '@assets/generated_images/soft_abstract_flowing_shapes_in_indigo_and_peach.png';
 
 const QUESTIONS: Question[] = [
@@ -70,6 +71,8 @@ export default function Survey() {
     }
   };
 
+  const [, navigate] = useLocation();
+
   if (!started) {
     return (
       <div className="min-h-screen relative flex items-center justify-center overflow-hidden bg-background">
@@ -81,6 +84,20 @@ export default function Survey() {
             className="w-full h-full object-cover opacity-40"
           />
            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        </div>
+
+        {/* Staff Login Link */}
+        <div className="absolute top-6 right-6 z-20">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate("/login")}
+            className="flex items-center gap-2 rounded-full"
+            data-testid="button-staff-login"
+          >
+            <LogIn className="w-4 h-4" />
+            Staff Login
+          </Button>
         </div>
 
         <motion.div 
