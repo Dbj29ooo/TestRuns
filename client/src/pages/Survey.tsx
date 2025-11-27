@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
+import { useSurveyResults } from "@/lib/surveyResults";
 import { Question, QuestionCard } from "@/components/survey/QuestionCard";
 import { ProgressBar } from "@/components/survey/ProgressBar";
 import { Button } from "@/components/ui/button";
@@ -67,11 +68,17 @@ export default function Survey() {
     if (currentIndex < QUESTIONS.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      setCompleted(true);
+      handleComplete();
     }
   };
 
   const [, navigate] = useLocation();
+  const { addResponse } = useSurveyResults();
+
+  const handleComplete = () => {
+    addResponse(answers);
+    setCompleted(true);
+  };
 
   if (!started) {
     return (

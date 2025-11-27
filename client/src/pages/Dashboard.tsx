@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Plus, Trash2, Menu, Users, LogOut } from "lucide-react";
+import { Plus, Trash2, Menu, Users, LogOut, Inbox } from "lucide-react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Results from "./Results";
 
 interface MenuItem {
   id: string;
@@ -20,7 +21,7 @@ interface StaffMember {
 export default function Dashboard() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [staff, setStaff] = useState<StaffMember[]>([]);
-  const [activeTab, setActiveTab] = useState<"menu" | "staff">("menu");
+  const [activeTab, setActiveTab] = useState<"menu" | "staff" | "results">("menu");
   
   const [newMenuItem, setNewMenuItem] = useState({ name: "", description: "" });
   const [newStaffName, setNewStaffName] = useState("");
@@ -81,10 +82,10 @@ export default function Dashboard() {
 
       {/* Tabs */}
       <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="flex gap-4 mb-8 border-b border-border pb-4">
+        <div className="flex gap-4 mb-8 border-b border-border pb-4 overflow-x-auto">
           <button
             onClick={() => setActiveTab("menu")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all whitespace-nowrap ${
               activeTab === "menu"
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -96,7 +97,7 @@ export default function Dashboard() {
           </button>
           <button
             onClick={() => setActiveTab("staff")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all whitespace-nowrap ${
               activeTab === "staff"
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -105,6 +106,18 @@ export default function Dashboard() {
           >
             <Users className="w-5 h-5" />
             Waitstaff
+          </button>
+          <button
+            onClick={() => setActiveTab("results")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all whitespace-nowrap ${
+              activeTab === "results"
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
+            }`}
+            data-testid="tab-results"
+          >
+            <Inbox className="w-5 h-5" />
+            Survey Results
           </button>
         </div>
 
@@ -243,6 +256,13 @@ export default function Dashboard() {
                 )}
               </div>
             </div>
+          </motion.div>
+        )}
+
+        {/* Results Tab */}
+        {activeTab === "results" && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            <Results />
           </motion.div>
         )}
       </div>
