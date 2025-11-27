@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Plus, Trash2, Menu, Users, LogOut, Inbox } from "lucide-react";
+import { Plus, Trash2, Menu, Users, LogOut, Inbox, Brain } from "lucide-react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Results from "./Results";
+import Analysis from "./Analysis";
 
 interface MenuItem {
   id: string;
@@ -34,7 +35,7 @@ const DEFAULT_MENU: MenuItem[] = [
 export default function Dashboard() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>(DEFAULT_MENU);
   const [staff, setStaff] = useState<StaffMember[]>([]);
-  const [activeTab, setActiveTab] = useState<"menu" | "staff" | "results">("menu");
+  const [activeTab, setActiveTab] = useState<"menu" | "staff" | "results" | "analysis">("menu");
   
   const [newMenuItem, setNewMenuItem] = useState({ name: "", description: "" });
   const [newStaffName, setNewStaffName] = useState("");
@@ -131,6 +132,18 @@ export default function Dashboard() {
           >
             <Inbox className="w-5 h-5" />
             Survey Results
+          </button>
+          <button
+            onClick={() => setActiveTab("analysis")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all whitespace-nowrap ${
+              activeTab === "analysis"
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
+            }`}
+            data-testid="tab-analysis"
+          >
+            <Brain className="w-5 h-5" />
+            Analysis
           </button>
         </div>
 
@@ -276,6 +289,13 @@ export default function Dashboard() {
         {activeTab === "results" && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <Results />
+          </motion.div>
+        )}
+
+        {/* Analysis Tab */}
+        {activeTab === "analysis" && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            <Analysis />
           </motion.div>
         )}
       </div>
