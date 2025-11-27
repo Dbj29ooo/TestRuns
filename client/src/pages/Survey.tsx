@@ -148,6 +148,12 @@ export default function Survey() {
   }
 
   if (completed) {
+    // Detect negative feedback
+    const hasNegativeFeedback = 
+      answers.experience < 6 || 
+      answers.coffee === "okay" || 
+      answers.coffee === "poor";
+
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
         <motion.div 
@@ -159,8 +165,24 @@ export default function Survey() {
             <CheckCircle2 className="w-12 h-12" />
           </div>
           <h2 className="text-4xl font-heading font-bold mb-4">Thank You!</h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            We truly appreciate your feedback. We hope to see you again soon!
+          <p className="text-xl text-muted-foreground mb-4">
+            We truly appreciate your feedback!
+          </p>
+          {hasNegativeFeedback && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="bg-primary/10 border-2 border-primary rounded-xl p-6 mb-8 text-base"
+            >
+              <p className="font-semibold text-foreground mb-2">We're Working to Fix It</p>
+              <p className="text-muted-foreground">
+                Our team has received your concerns and is actively working on improvements. We value your input and will make it right.
+              </p>
+            </motion.div>
+          )}
+          <p className="text-base text-muted-foreground mb-8">
+            We hope to see you again soon!
           </p>
           <Button 
             variant="outline" 

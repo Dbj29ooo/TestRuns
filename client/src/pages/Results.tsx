@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { useSurveyResults } from "@/lib/surveyResults";
-import { Trash2, Download, Inbox, Calendar } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useSurveyResults, SurveyResponse } from "@/lib/surveyResults";
+import { Trash2, Download, Inbox, Calendar, AlertCircle, CheckCircle2, Clock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function Results() {
   const { responses, deleteResponse, clearAll } = useSurveyResults();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedResponse, setSelectedResponse] = useState<SurveyResponse | null>(null);
+  const [responseStatus, setResponseStatus] = useState<Record<string, string>>({});
 
   const filteredResponses = responses.filter((response) => {
     const searchLower = searchTerm.toLowerCase();
@@ -53,6 +55,12 @@ export default function Results() {
     linkElement.setAttribute("download", exportFileDefaultName);
     linkElement.click();
   };
+
+  const hasNegativeFeedback = (response: SurveyResponse) => {
+    return response.answers.experience < 6 || response.answers.coffee === "okay" || response.answers.coffee === "poor";
+  };
+
+  const getStatus = (id: string) => responseStatus[id] || "new";
 
   return (
     <div className="space-y-6">
@@ -118,45 +126,162 @@ export default function Results() {
             </h2>
           </div>
           <div className="grid gap-3">
-            {filteredResponses.map((response, index) => (
-              <motion.div
-                key={response.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className="bg-card border border-border rounded-lg p-4 hover:shadow-md transition-shadow"
-                data-testid={`response-${response.id}`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
-                      <Calendar className="w-4 h-4" />
-                      {new Date(response.timestamp).toLocaleString()}
+            {filteredResponses.map((response, index) => {
+              const isNegative = hasNegativeFeedback(response);
+              const status = getStatus(response.id);
+              
+              return (
+                <motion.div
+                  key={response.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.05 }}
+                  className={`border-2 rounded-lg p-4 transition-all ${
+                    isNegative 
+                      ? "bg-destructive/5 border-destructive/30" 
+                      : "bg-card border-border hover:shadow-md"
+                  }`}
+                  data-testid={`response-${response.id}`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                        <Calendar className="w-4 h-4" />
+                        {new Date(response.timestamp).toLocaleString()}
+                        {isNegative && (
+                          <span className="ml-2 flex items-center gap-1 text-destructive font-medium">
+                            <AlertCircle className="w-4 h-4" />
+                            Needs Attention
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {Object.entries(response.answers).map(([key, value]) => (
+                          <div key={key}>
+                            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                              {key.replace(/_/g, " ")}
+                            </p>
+                            <p className="text-foreground font-medium break-words">
+                              {String(value)}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {Object.entries(response.answers).map(([key, value]) => (
-                        <div key={key}>
-                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                            {key.replace(/_/g, " ")}
-                          </p>
-                          <p className="text-foreground font-medium break-words">
-                            {String(value)}
-                          </p>
-                        </div>
-                      ))}
+                    <div className="flex flex-col gap-2 flex-shrink-0">
+                      <Button
+                        size="sm"
+                        variant={status === "new" ? "outline" : "ghost"}
+                        onClick={() => setSelectedResponse(response)}
+                        className="rounded-lg"
+                        data-testid={`button-view-response-${response.id}`}
+                      >
+                        View Actions
+                      </Button>
+                      <button
+                        onClick={() => deleteResponse(response.id)}
+                        className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
+                        data-testid={`button-delete-response-${response.id}`}
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
                     </div>
                   </div>
-                  <button
-                    onClick={() => deleteResponse(response.id)}
-                    className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors flex-shrink-0"
-                    data-testid={`button-delete-response-${response.id}`}
-                  >
-                    <Trash2 className="w-5 h-5" />
-                  </button>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
+
+          {/* Response Detail Modal */}
+          <AnimatePresence>
+            {selectedResponse && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"
+              >
+                <motion.div
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.9, opacity: 0 }}
+                  className="bg-card border border-border rounded-2xl p-8 max-w-xl w-full max-h-[90vh] overflow-y-auto"
+                >
+                  <div className="flex items-start justify-between mb-6">
+                    <h3 className="text-2xl font-heading font-bold">Customer Feedback</h3>
+                    <button onClick={() => setSelectedResponse(null)} className="text-muted-foreground hover:text-foreground">
+                      <X className="w-6 h-6" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-6 mb-8">
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-2">Date</p>
+                      <p className="text-base font-medium">{new Date(selectedResponse.timestamp).toLocaleString()}</p>
+                    </div>
+                    {Object.entries(selectedResponse.answers).map(([key, value]) => (
+                      <div key={key}>
+                        <p className="text-sm text-muted-foreground mb-2 uppercase tracking-wide font-medium">
+                          {key.replace(/_/g, " ")}
+                        </p>
+                        <p className="text-base font-medium text-foreground">{String(value)}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="border-t border-border pt-6 space-y-3">
+                    <p className="text-sm font-medium text-foreground mb-4">Mark as:</p>
+                    <Button
+                      className="w-full justify-start"
+                      variant={getStatus(selectedResponse.id) === "acknowledged" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "acknowledged" }))}
+                      data-testid={`action-acknowledged-${selectedResponse.id}`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 mr-2" />
+                      Acknowledged - We've seen this
+                    </Button>
+                    <Button
+                      className="w-full justify-start"
+                      variant={getStatus(selectedResponse.id) === "working" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "working" }))}
+                      data-testid={`action-working-${selectedResponse.id}`}
+                    >
+                      <Clock className="w-4 h-4 mr-2" />
+                      Working on It - In progress
+                    </Button>
+                    <Button
+                      className="w-full justify-start"
+                      variant={getStatus(selectedResponse.id) === "resolved" ? "default" : "outline"}
+                      onClick={() => setResponseStatus((prev) => ({ ...prev, [selectedResponse.id]: "resolved" }))}
+                      data-testid={`action-resolved-${selectedResponse.id}`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 mr-2" />
+                      Resolved - Problem fixed
+                    </Button>
+                  </div>
+
+                  {getStatus(selectedResponse.id) !== "new" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="mt-6 p-4 bg-primary/10 border border-primary/30 rounded-lg"
+                    >
+                      <p className="text-sm text-primary font-medium">
+                        ✓ Status marked as "{getStatus(selectedResponse.id)}"
+                      </p>
+                    </motion.div>
+                  )}
+
+                  <Button
+                    className="w-full mt-6"
+                    onClick={() => setSelectedResponse(null)}
+                  >
+                    Close
+                  </Button>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </div>
