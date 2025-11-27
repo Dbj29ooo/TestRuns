@@ -258,6 +258,120 @@ export default function Analysis() {
           </div>
         </div>
       </motion.div>
+
+      {/* Ingredients & Sourcing */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="bg-card border border-border rounded-lg p-6 space-y-6"
+      >
+        <h3 className="text-lg font-bold text-foreground">🔧 Ingredients & Supplies to Solve Problems</h3>
+
+        <div className="space-y-4">
+          {/* Coffee Beans */}
+          <div className="border-b border-border pb-4">
+            <p className="font-semibold text-foreground mb-2">Premium Coffee Beans</p>
+            <p className="text-sm text-muted-foreground mb-3">High-quality, freshly roasted beans are essential for consistent coffee quality.</p>
+            <div className="bg-background rounded p-3 space-y-2 text-sm">
+              <p className="font-medium text-foreground">What to Look For:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Single-origin beans from reputable roasters (roasted within 2-4 weeks)</li>
+                <li>• Specialty-grade coffee (SCA score 80+)</li>
+                <li>• Different roast levels for menu variety (light, medium, dark)</li>
+                <li>• Beans from regions like Ethiopia, Colombia, or Kenya for rich flavor</li>
+              </ul>
+              <p className="font-medium text-foreground mt-3">Recommended Suppliers:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Counter Culture Coffee, Blue Bottle, Intelligentsia, Illy, Lavazza</li>
+                <li>• Local specialty roasters for unique blends and freshness</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Water Filtration */}
+          <div className="border-b border-border pb-4">
+            <p className="font-semibold text-foreground mb-2">Water Filtration System</p>
+            <p className="text-sm text-muted-foreground mb-3">Water is 98% of coffee - poor water quality directly impacts taste.</p>
+            <div className="bg-background rounded p-3 space-y-2 text-sm">
+              <p className="font-medium text-foreground">Essential Components:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Commercial-grade water filtration system (removes chlorine, minerals, odors)</li>
+                <li>• Replace filters every 3-6 months (monthly if high-volume)</li>
+                <li>• Use filtered water for both brewing and steaming</li>
+                <li>• Ideal water pH: 6.5-7.5 for optimal extraction</li>
+              </ul>
+              <p className="font-medium text-foreground mt-3">Product Recommendations:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• 3M Aqua-Pure commercial filters</li>
+                <li>• Everpure or Pentair filtration systems</li>
+                <li>• CafeJoyeux water testing kit to monitor quality</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Quality Milk */}
+          <div className="border-b border-border pb-4">
+            <p className="font-semibold text-foreground mb-2">Quality Milk & Dairy</p>
+            <p className="text-sm text-muted-foreground mb-3">Fresh, properly stored milk creates smooth microfoam and better texture.</p>
+            <div className="bg-background rounded p-3 space-y-2 text-sm">
+              <p className="font-medium text-foreground">Quality Standards:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Use whole milk for best microfoam and mouthfeel</li>
+                <li>• Source fresh milk daily or every 2 days (check expiration dates)</li>
+                <li>• Maintain proper milk temperature (kept cold at 35-40°F)</li>
+                <li>• Offer alternatives: oat milk (creamy), almond milk (light), soy milk (protein)</li>
+              </ul>
+              <p className="font-medium text-foreground mt-3">Recommended Sources:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Local dairy suppliers for freshness and quality</li>
+                <li>• Barista-specific milk brands (designed for steaming)</li>
+                <li>• Non-dairy alternatives from Oatly, Elmhurst, Ripple</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Espresso Machine Supplies */}
+          <div className="border-b border-border pb-4">
+            <p className="font-semibold text-foreground mb-2">Equipment & Consumables</p>
+            <p className="text-sm text-muted-foreground mb-3">Maintain consistent quality through proper equipment maintenance.</p>
+            <div className="bg-background rounded p-3 space-y-2 text-sm">
+              <p className="font-medium text-foreground">Critical Supplies:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Espresso machine descaler (every 200-400 shots)</li>
+                <li>• Replacement portafilter baskets & grouphead seals</li>
+                <li>• Grinder burr replacements (wear affects consistency)</li>
+                <li>• Quality paper filters & metal mesh filters</li>
+                <li>• Backflush balls to clean grouphead regularly</li>
+              </ul>
+              <p className="font-medium text-foreground mt-3">Maintenance Schedule:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Daily: Purge grouphead, backflush, clean steam wand</li>
+                <li>• Weekly: Deep clean portafilter & baskets</li>
+                <li>• Monthly: Professional service & parts inspection</li>
+                <li>• Quarterly: Replace water filters & full descale</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Specialty Ingredients */}
+          <div>
+            <p className="font-semibold text-foreground mb-2">Specialty Ingredients</p>
+            <p className="text-sm text-muted-foreground mb-3">Enhance offerings and create memorable experiences.</p>
+            <div className="bg-background rounded p-3 space-y-2 text-sm">
+              <p className="font-medium text-foreground">Recommended Products:</p>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Real vanilla extract & syrups (avoid artificial flavors)</li>
+                <li>• Premium chocolate (for mochas) - 70% cacao or higher</li>
+                <li>• Caramel sauce made with real butter & cream</li>
+                <li>• Honey or agave for natural sweetness</li>
+                <li>• Spices: cinnamon (Ceylon, not cassia), nutmeg, cardamom</li>
+                <li>• Seasonal ingredients to differentiate from competitors</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
