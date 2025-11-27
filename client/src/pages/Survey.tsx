@@ -8,39 +8,40 @@ import bgImage from '@assets/generated_images/soft_abstract_flowing_shapes_in_in
 
 const QUESTIONS: Question[] = [
   {
-    id: "role",
-    text: "What best describes your role?",
-    description: "This helps us tailor the experience for you.",
-    type: "choice",
-    options: [
-      { id: "founder", label: "Founder / Entrepreneur" },
-      { id: "developer", label: "Software Engineer" },
-      { id: "designer", label: "Product Designer" },
-      { id: "manager", label: "Product Manager" },
-      { id: "other", label: "Other" },
-    ],
-  },
-  {
-    id: "goal",
-    text: "What is your main goal today?",
+    id: "dish",
+    text: "What dish did you order today?",
     type: "text",
+    description: "Let us know what you enjoyed.",
   },
   {
-    id: "satisfaction",
-    text: "How satisfied are you with your current workflow?",
-    description: "On a scale from 1 to 10",
+    id: "server",
+    text: "Who was your server?",
+    type: "text",
+    description: "First name is just fine.",
+  },
+  {
+    id: "experience",
+    text: "How was your overall experience?",
+    description: "Rate your visit from 1 to 10",
     type: "rating",
   },
   {
-    id: "features",
-    text: "Which feature matters most to you?",
+    id: "food",
+    text: "How was your food?",
     type: "choice",
     options: [
-      { id: "speed", label: "Development Speed" },
-      { id: "quality", label: "Code Quality" },
-      { id: "collab", label: "Real-time Collaboration" },
-      { id: "deploy", label: "One-click Deployment" },
+      { id: "excellent", label: "Excellent - exceeded expectations" },
+      { id: "very_good", label: "Very Good - exactly what I wanted" },
+      { id: "good", label: "Good - solid and satisfying" },
+      { id: "okay", label: "Okay - nothing special" },
+      { id: "poor", label: "Poor - didn't meet expectations" },
     ],
+  },
+  {
+    id: "improvement",
+    text: "What would make you visit us every week?",
+    description: "Your suggestions help us improve.",
+    type: "text",
   },
 ];
 
@@ -89,10 +90,10 @@ export default function Survey() {
           className="relative z-10 max-w-2xl mx-auto px-6 text-center"
         >
           <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 tracking-tight text-gradient">
-            Shape the Future
+            We'd Love Your Feedback
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 font-light max-w-lg mx-auto leading-relaxed">
-            We want to hear your thoughts. It will only take 2 minutes to help us build something better.
+            Help us improve your dining experience. It will only take 2 minutes.
           </p>
           <Button 
             size="lg" 
@@ -121,7 +122,7 @@ export default function Survey() {
           </div>
           <h2 className="text-4xl font-heading font-bold mb-4">Thank You!</h2>
           <p className="text-xl text-muted-foreground mb-8">
-            Your feedback is incredibly valuable to us. We've recorded your responses.
+            We truly appreciate your feedback. We hope to see you again soon!
           </p>
           <Button 
             variant="outline" 
